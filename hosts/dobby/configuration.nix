@@ -34,6 +34,7 @@
     ../../modules/nixos/onwatch.nix
     ../../modules/nixos/nixarr.nix
     ../../modules/nixos/newt.nix
+    ../../modules/nixos/matrix-whatsapp.nix
     ../../modules/nixos/lingarr.nix
     ../../modules/nixos/locale.nix
   ];
