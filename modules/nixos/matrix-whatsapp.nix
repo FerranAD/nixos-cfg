@@ -100,6 +100,7 @@ in
         require = true;
         pickle_key = "$ENCRYPTION_PICKLE_KEY";
       };
+      network.displayname_template = ''{{or .FullName .BusinessName .PushName .Phone .RedactedPhone "Unknown user"}}'';
       network.history_sync = {
         request_full_sync = true;
         max_initial_conversations = -1;

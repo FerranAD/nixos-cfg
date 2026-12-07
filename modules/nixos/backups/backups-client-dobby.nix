@@ -4,9 +4,32 @@
   ...
 }:
 {
+  services.postgresqlBackup = {
+    enable = true;
+    databases = [
+      "matrix-synapse"
+      "mautrix-whatsapp"
+    ];
+    startAt = [ ];
+  };
+
+  systemd.services.borgbackup-job-dobby = {
+    requires = [
+      "postgresqlBackup-matrix-synapse.service"
+      "postgresqlBackup-mautrix-whatsapp.service"
+    ];
+    after = config.systemd.services.borgbackup-job-dobby.requires;
+  };
+
+  systemd.services.postgresqlBackup-matrix-synapse.after = [ "postgresql.target" ];
+  systemd.services.postgresqlBackup-mautrix-whatsapp.after = [ "postgresql.target" ];
+
   services.borgbackup.jobs.dobby = {
     paths = [
       "/data"
+      config.services.postgresqlBackup.location
+      config.services.matrix-synapse.dataDir
+      "/var/lib/mautrix-whatsapp/whatsapp-registration.yaml"
     ];
 
     exclude = [
