@@ -9,6 +9,7 @@
     databases = [
       "matrix-synapse"
       "mautrix-whatsapp"
+      "mautrix-signal"
     ];
     startAt = [ ];
   };
@@ -17,12 +18,14 @@
     requires = [
       "postgresqlBackup-matrix-synapse.service"
       "postgresqlBackup-mautrix-whatsapp.service"
+      "postgresqlBackup-mautrix-signal.service"
     ];
     after = config.systemd.services.borgbackup-job-dobby.requires;
   };
 
   systemd.services.postgresqlBackup-matrix-synapse.after = [ "postgresql.target" ];
   systemd.services.postgresqlBackup-mautrix-whatsapp.after = [ "postgresql.target" ];
+  systemd.services.postgresqlBackup-mautrix-signal.after = [ "postgresql.target" ];
 
   services.borgbackup.jobs.dobby = {
     paths = [
@@ -30,6 +33,7 @@
       config.services.postgresqlBackup.location
       config.services.matrix-synapse.dataDir
       "/var/lib/mautrix-whatsapp/whatsapp-registration.yaml"
+      "/var/lib/mautrix-signal/signal-registration.yaml"
     ];
 
     exclude = [

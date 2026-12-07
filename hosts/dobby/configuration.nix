@@ -35,6 +35,7 @@
     ../../modules/nixos/nixarr.nix
     ../../modules/nixos/newt.nix
     ../../modules/nixos/matrix-whatsapp.nix
+    ../../modules/nixos/mautrix-signal.nix
     ../../modules/nixos/lingarr.nix
     ../../modules/nixos/locale.nix
   ];
