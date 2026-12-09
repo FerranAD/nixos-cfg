@@ -73,6 +73,7 @@ in
     wallfacer
     unstable.codex
     bubblewrap
+    element-desktop
     # jetbrains.pycharm
     vlc
     brave
