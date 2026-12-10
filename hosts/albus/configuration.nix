@@ -87,20 +87,6 @@ in
   programs.java.enable = true;
   programs.kdeconnect.enable = true;
 
-  # Reinstall the theme once so Firefox activates it even if it is already disabled.
-  programs.firefox.policies.Extensions =
-    let
-      theme = pkgs.fetchurl {
-        name = "catppuccin-mocha-lavender.xpi";
-        url = "https://addons.mozilla.org/firefox/downloads/file/3990315/catppuccin_mocha_lavender_git-2.0.xpi";
-        hash = "sha256-cCkrC4ZSy6tAjRXSYdxRUPaQ+1u6+W9OcxclbH2beTM=";
-      };
-    in
-    {
-      Uninstall = [ "{8446b178-c865-4f5c-8ccc-1d7887811ae3}" ];
-      Install = [ "file://${theme}" ];
-    };
-
   home-manager = {
     extraSpecialArgs = {
       inherit inputs nurPkgs;
