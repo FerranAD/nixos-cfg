@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, pyprlandPkg, package }:
 let
   pactl = "${pkgs.pulseaudio}/bin/pactl";
   playerctl = "${pkgs.playerctl}/bin/playerctl";
@@ -23,53 +23,54 @@ let
     ${pkgs.libnotify}/bin/notify-send --icon=${./icons/keyboard-layout.svg} "Layout changed to" "$(${lib.getExe getKeyboardLayout})" --expire-time=1500
   '';
   clearClipboard = "sleep 15 && ${pkgs.clipse}/bin/clipse -clear";
-  movementKeys = [
-    "$mod, W, killactive"
-    "$mod, h, movefocus, l"
-    "$mod, l, movefocus, r"
-    "$mod, k, movefocus, u"
-    "$mod, j, movefocus, d"
-    "$mod, f, togglefloating"
-    "$mod SHIFT, tab, fullscreen"
-    "$mod, tab, fullscreen, 1"
-  ];
-  programKeys = [
-    "$mod, O, hymission:toggle, onlycurrentworkspace"
-    "$mod, N, exec, ${pkgs.firefox}/bin/firefox"
-    "$mod, M, exec, ${fuzzel} --show run"
-    "$mod, P, exec, ${pkgs.nwg-displays}/bin/nwg-displays"
-    "$mod, e, exec, ${pkgs.rofimoji}/bin/rofimoji --selector fuzzel --action copy"
-    "$mod, y, exec, passMenu && ${clearClipboard}"
-    "$mod SHIFT, l, exec, loginctl lock-session"
-    "SUPER, V, exec, ${pkgs.kitty}/bin/kitty --class clipse ${pkgs.clipse}/bin/clipse"
-    "$mod, Return, exec, ${pkgs.kitty}/bin/kitty"
-    "$mod, i, exec, ${keyboardChange}/bin/keyboardChange"
-    "$mod, space, exec, ${pkgs.pyprland}/bin/pypr toggle term"
-    "$mod, u ,exec, ${pkgs.hyprpanel}/bin/hyprpanel t powermenu"
-    ", XF86MonBrightnessDown, exec, ${brightnessctl} set 5%-"
-    ", XF86MonBrightnessUp, exec, ${brightnessctl} set +5%"
-    ", Print, exec, ${takeScreenshot}"
-  ];
-  volumeKeys = [
-    ", XF86AudioRaiseVolume, exec, ${pactl} set-sink-volume @DEFAULT_SINK@ +5%"
-    ", XF86AudioLowerVolume, exec, ${pactl} set-sink-volume @DEFAULT_SINK@ -5%"
-    ", XF86AudioMute, exec, ${pactl} set-sink-mute @DEFAULT_SINK@ toggle"
-    ", XF86AudioMicMute, exec, ${pactl} set-source-mute @DEFAULT_SOURCE@ toggle"
-    ", XF86AudioPlay, exec, ${playerctl} play-pause"
-    ", XF86AudioNext, exec, ${playerctl} next"
-    ", XF86AudioPrev, exec, ${playerctl} previous"
-  ];
-  workspacesKeyBindings = builtins.concatLists (
-    builtins.genList (
-      x:
-      let
-        ws = if x < 5 then builtins.toString (x + 1) else "F" + builtins.toString (x - 4);
-      in
-      [
-        "$mod, ${ws}, workspace, ${toString (x + 1)}"
-        "$mod SHIFT, ${ws}, movetoworkspace, ${toString (x + 1)}"
-      ]
-    ) 9
-  );
 in
-movementKeys ++ programKeys ++ volumeKeys ++ workspacesKeyBindings
+''
+  local function exec(key, command)
+    hl.bind(key, hl.dsp.exec_cmd(command))
+  end
+
+  hl.bind("SUPER + W", hl.dsp.window.close())
+  hl.bind("SUPER + H", hl.dsp.focus({ direction = "left" }))
+  hl.bind("SUPER + L", hl.dsp.focus({ direction = "right" }))
+  hl.bind("SUPER + K", hl.dsp.focus({ direction = "up" }))
+  hl.bind("SUPER + J", hl.dsp.focus({ direction = "down" }))
+  hl.bind("SUPER + F", hl.dsp.window.float({ action = "toggle" }))
+  hl.bind("SUPER + SHIFT + TAB", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
+  hl.bind("SUPER + TAB", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
+  hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
+  hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+  if hl.plugin.hymission then
+    hl.bind("SUPER + O", function() hl.plugin.hymission.toggle("onlycurrentworkspace") end)
+    hl.bind("Super_L", function() hl.plugin.hymission.toggle("forceall") end, { release = true })
+  end
+
+  exec("SUPER + N", "${pkgs.firefox}/bin/firefox")
+  exec("SUPER + M", "${fuzzel} --show run")
+  exec("SUPER + P", "${pkgs.nwg-displays}/bin/nwg-displays")
+  exec("SUPER + E", "${pkgs.rofimoji}/bin/rofimoji --selector fuzzel --action copy")
+  exec("SUPER + Y", "passMenu && ${clearClipboard}")
+  exec("SUPER + SHIFT + L", "loginctl lock-session")
+  exec("SUPER + V", "${pkgs.kitty}/bin/kitty --class clipse ${pkgs.clipse}/bin/clipse")
+  exec("SUPER + Return", "${pkgs.kitty}/bin/kitty")
+  exec("SUPER + I", "${keyboardChange}/bin/keyboardChange")
+  exec("SUPER + Space", "${pyprlandPkg}/bin/pypr toggle term")
+  exec("SUPER + U", "${package}/bin/hyprpanel t powermenu")
+  exec("XF86MonBrightnessDown", "${brightnessctl} set 5%-")
+  exec("XF86MonBrightnessUp", "${brightnessctl} set +5%")
+  exec("Print", "${takeScreenshot}")
+
+  exec("XF86AudioRaiseVolume", "${pactl} set-sink-volume @DEFAULT_SINK@ +5%")
+  exec("XF86AudioLowerVolume", "${pactl} set-sink-volume @DEFAULT_SINK@ -5%")
+  exec("XF86AudioMute", "${pactl} set-sink-mute @DEFAULT_SINK@ toggle")
+  exec("XF86AudioMicMute", "${pactl} set-source-mute @DEFAULT_SOURCE@ toggle")
+  exec("XF86AudioPlay", "${playerctl} play-pause")
+  exec("XF86AudioNext", "${playerctl} next")
+  exec("XF86AudioPrev", "${playerctl} previous")
+
+  for workspace = 1, 9 do
+    local key = workspace <= 4 and tostring(workspace) or "F" .. (workspace - 4)
+    hl.bind("SUPER + " .. key, hl.dsp.focus({ workspace = workspace }))
+    hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = workspace }))
+  end
+''

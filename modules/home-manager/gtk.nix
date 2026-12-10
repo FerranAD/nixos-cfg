@@ -1,4 +1,9 @@
-{ pkgs, lib, config, ... }:
+{
+  pkgs,
+  config,
+  inputs,
+  ...
+}:
 {
   home.sessionVariables.GTK_THEME = "rose-pine";
 
@@ -7,11 +12,8 @@
     gtk4.theme = config.gtk.theme;
     theme = {
       name = "rose-pine";
-      package = pkgs.rose-pine-gtk-theme;
+      package =
+        inputs.nixpkgs-desktop-legacy.legacyPackages.${pkgs.stdenv.hostPlatform.system}.rose-pine-gtk-theme;
     };
-    # iconTheme = {
-    #   name = lib.mkForce "rose-pine";
-    #   package = pkgs.rose-pine-icon-theme;
-    # };
   };
 }

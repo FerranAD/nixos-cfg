@@ -4,7 +4,7 @@
     yubikey-personalization
     libu2f-host
   ];
-  services.dbus.packages = [ pkgs.gcr ];
+  services.dbus.packages = [ pkgs.gcr_3 ];
   services.pcscd.enable = true;
 
   programs.yubikey-touch-detector.enable = true;

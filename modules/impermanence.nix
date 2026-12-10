@@ -105,6 +105,7 @@
         ".config/Code"
         ".config/vesktop"
         ".config/Signal"
+        ".config/Element"
         ".config/Slack"
         ".config/gh"
         ".config/nwg-displays"

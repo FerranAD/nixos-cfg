@@ -44,7 +44,7 @@
     hyprpicker
     nwg-displays
     monero-gui
-    zotero
+    # shortcut: Zotero still requires EOL Firefox ESR 140, restore it once nixpkgs packages a supported version.
     loupe
     file-roller
     (writeShellScriptBin "setup-gcloud" ''

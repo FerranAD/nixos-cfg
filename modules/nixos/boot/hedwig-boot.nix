@@ -1,7 +1,7 @@
-{ pkgs, lib, ... }:
+{ lib, ... }:
 {
   boot = {
-    kernelPackages = lib.mkForce pkgs.linuxKernel.packages.linux_rpi4;
+    kernelParams = [ "module_blacklist=brcmfmac" ]; # Disable the onboard Wi-Fi driver.
     initrd.availableKernelModules = [
       "xhci_pci"
       "usbhid"

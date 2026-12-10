@@ -4,10 +4,6 @@
     firewall.enable = false;
     hostName = "hedwig";
     networkmanager.enable = true;
-    wireless = {
-      interfaces = [ "wlan0" ];
-      enable = false;
-    };
     nftables =
       let
         wanIf = "end0";

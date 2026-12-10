@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   pkgs,
   ...
 }:
@@ -16,12 +17,12 @@ let
       fi
     elif printf '%s' "$monitors" | ${pkgs.jq}/bin/jq -e 'any(.[]; .name == "eDP-1")' >/dev/null; then
       if printf '%s' "$monitors" | ${pkgs.jq}/bin/jq -e 'any(.[]; .name != "eDP-1")' >/dev/null; then
-        ${hyprctl} keyword monitor "eDP-1,disable"
+        ${hyprctl} eval 'hl.monitor({ output = "eDP-1", disabled = true })'
       else
         ${pkgs.libnotify}/bin/notify-send "Laptop display" "Connect another monitor before turning off eDP-1"
       fi
     else
-      ${hyprctl} keyword monitor "eDP-1,preferred,auto,auto"
+      ${hyprctl} eval 'hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = "auto" })'
     fi
   '';
   default_layout = {
@@ -65,6 +66,7 @@ in
 
   programs.hyprpanel = {
     enable = true;
+    package = inputs.nixpkgs-desktop-legacy.legacyPackages.${pkgs.stdenv.hostPlatform.system}.hyprpanel;
 
     settings = {
       bar.launcher.autoDetectIcon = true;

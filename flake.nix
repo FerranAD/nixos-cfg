@@ -3,9 +3,10 @@
 
   inputs = {
     systems.url = "github:nix-systems/default-linux";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    nixpkgs-desktop-legacy.url = "github:nixos/nixpkgs/3c1b4aef12b6d7161428c0a4caf721a9ebc69277";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
 
     nixos-hardware = {
       url = "github:nixos/nixos-hardware";
@@ -48,7 +49,7 @@
 
     # Desktop
     hymission-src = {
-      url = "github:gfhdhytghd/hymission/v0.4.2-v0.55.4";
+      url = "github:gfhdhytghd/hymission/v0.13.0-v0.57.2";
       flake = false;
     };
 
@@ -63,7 +64,7 @@
     };
 
     catppuccin = {
-      url = "github:catppuccin/nix?ref=release-26.05";
+      url = "github:catppuccin/nix?ref=release-26.11";
     };
 
     spicetify-nix = {
@@ -72,7 +73,7 @@
     };
 
     nixvim = {
-      url = "github:nix-community/nixvim?ref=nixos-26.05";
+      url = "github:nix-community/nixvim?ref=nixos-26.11";
     };
 
     autofirma-nix = {

@@ -19,6 +19,7 @@ in
         catppuccin.flavor = flavor;
         catppuccin.enable = true;
         catppuccin.cache.enable = true;
+        catppuccin.firefox.enable = false;
         catppuccin.cursors.enable = true;
         catppuccin.cursors.accent = "dark";
         catppuccin.vscode.profiles.default.enable = false;

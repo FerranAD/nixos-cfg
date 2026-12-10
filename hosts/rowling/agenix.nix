@@ -16,7 +16,6 @@ in
   age = {
     identityPaths = identityPaths;
     secrets.user-password.rekeyFile = ../../secrets/user-password.age;
-    secrets.nextcloud-admin-pass.rekeyFile = ../../secrets/nextcloud-admin-pass.age;
     secrets."ntfy.env".rekeyFile = ../../secrets/ntfy.env.age;
     secrets."porkbun-traefik.env".rekeyFile = ../../secrets/porkbun-traefik.env.age;
     secrets."pangolin.env".rekeyFile = ../../secrets/pangolin.env.age;
